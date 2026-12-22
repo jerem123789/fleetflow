@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FleetFlow — Gestion de flotte</title>
+<title>FleetFlow — Gestion de flotte de véhicules pour TPE et PME</title>
+<meta name="description" content="FleetFlow suit vos véhicules, conducteurs, entretiens, pleins de carburant et échéances au même endroit, avec des alertes avant chaque contrôle technique.">
+<link rel="canonical" href="https://gestionflottes.jeremyai.fr/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gestionflottes.jeremyai.fr/">
+<meta property="og:title" content="FleetFlow — Gestion de flotte de véhicules">
+<meta property="og:description" content="Véhicules, conducteurs, entretiens, carburant et échéances au même endroit.">
+<meta property="og:locale" content="fr_FR">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{
@@ -118,6 +128,15 @@ details.law .law-body strong{color:var(--ink)}
 /* ---------- Auth screen ---------- */
 #auth-screen{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);padding:16px;overflow:auto}
 #auth-screen.open{display:grid}
+.auth-wrap{display:grid;grid-template-columns:minmax(0,460px) minmax(0,420px);gap:56px;align-items:center;justify-content:center;width:100%;max-width:960px;margin:auto}
+.auth-intro{color:#e2e8f0}
+.auth-intro h1{font-size:34px;line-height:1.2;letter-spacing:-.5px;color:#fff;text-wrap:balance}
+.auth-intro>p{margin-top:14px;font-size:16px;line-height:1.6}
+.auth-intro ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.auth-intro li{font-size:14.5px;line-height:1.5;padding-left:18px;border-left:3px solid #60a5fa}
+.auth-intro li strong{color:#fff}
+.auth-intro>.auth-legal{margin-top:20px;font-size:13px}
+.auth-legal a{color:#bfdbfe}
 .auth-card{background:#fff;border-radius:16px;padding:34px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .auth-card .auth-logo{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:800;margin-bottom:6px}
 .auth-card .auth-logo span{background:var(--brand);color:#fff;border-radius:9px;width:38px;height:38px;display:grid;place-items:center;font-size:19px}
@@ -142,13 +161,30 @@ details.law .law-body strong{color:var(--ink)}
   .search{width:100%}
   .cal-cell{min-height:64px}
   .evt{font-size:9px}
+  .auth-wrap{grid-template-columns:minmax(0,420px);gap:28px}
+  .auth-intro h1{font-size:26px}
 }
 </style>
 </head>
 <body>
 
 <!-- ============ AUTH SCREEN ============ -->
-<div id="auth-screen"><div class="auth-card" id="auth-card"></div></div>
+<div id="auth-screen">
+  <div class="auth-wrap">
+    <section class="auth-intro">
+      <h1>Toute votre flotte de véhicules au même endroit</h1>
+      <p>FleetFlow remplace le tableur et le carnet d'entretien : vous savez quel véhicule est disponible, ce qu'il coûte et ce qui arrive à échéance.</p>
+      <ul>
+        <li><strong>Véhicules et conducteurs</strong> : qui roule avec quoi, et dans quel état</li>
+        <li><strong>Entretien</strong> : alertes avant chaque révision et contrôle technique</li>
+        <li><strong>Carburant</strong> : consommation et coût par véhicule</li>
+        <li><strong>Agenda et mémo juridique</strong> : échéances et règles utiles en France</li>
+      </ul>
+      <p class="auth-legal"><a href="/mentions-legales.html">Mentions légales et confidentialité</a></p>
+    </section>
+    <div class="auth-card" id="auth-card"></div>
+  </div>
+</div>
 
 <aside id="sidebar">
   <div class="logo"><span>🚐</span>FleetFlow</div>
